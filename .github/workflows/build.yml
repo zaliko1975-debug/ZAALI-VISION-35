@@ -27,7 +27,7 @@ jobs:
       - name: Build APK
         run: |
           WRAPPER=$(find project -name gradlew -type f | head -n 1)
-          test -n "$WRAPPER"
+          test -n "$WRAPPER" || { echo "gradlew not found"; exit 1; }
           PROJECT_DIR=$(dirname "$WRAPPER")
           chmod +x "$WRAPPER"
           cd "$PROJECT_DIR"
